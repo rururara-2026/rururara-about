@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>露露菈菈｜About me</title>
+
+  <style>
+    :root {
+      --bg-main: #090807;
+      --bg-card: #15110F;
+      --bg-soft: #211A17;
+      --text-main: #F7F1EA;
+      --text-muted: #B8AAA0;
+      --text-deep: #746760;
+      --accent-red: #6F1D22;
+      --accent-red-light: #A85B63;
+      --accent-silver: #CFC7BC;
+      --accent-champagne: #D9B98F;
+      --border-soft: rgba(255, 255, 255, 0.12);
+      --shadow-luxury: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 20% 8%, rgba(111, 29, 34, 0.26), transparent 32%),
+        radial-gradient(circle at 82% 0%, rgba(217, 185, 143, 0.12), transparent 28%),
+        linear-gradient(180deg, #090807 0%, #15110F 55%, #050404 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    .luxury-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      box-shadow: var(--shadow-luxury);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 42px;
+      align-items: center;
+      padding: 36px;
+    }
+
+    .hero-image { position: relative; }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 18px -10px -10px 18px;
+      border: 1px solid rgba(216, 195, 165, 0.35);
+      border-radius: 26px;
+      z-index: -1;
+    }
+
+    .avatar-carousel {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      background: #111116;
+    }
+
+    .carousel-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.8s ease, transform 1.2s ease;
+      filter: contrast(1.06) saturate(0.92);
+    }
+
+    .carousel-image.active { opacity: 1; transform: scale(1); }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 200, 204, 0.32);
+      background: rgba(8, 8, 10, 0.42);
+      color: var(--text-main);
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: 0.2s ease;
+      z-index: 3;
+    }
+
+    .carousel-btn:hover {
+      background: rgba(139, 30, 45, 0.55);
+      border-color: rgba(183, 68, 85, 0.8);
+    }
+
+    .carousel-btn.prev { left: 14px; }
+    .carousel-btn.next { right: 14px; }
+
+    .carousel-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(8, 8, 10, 0.42);
+      backdrop-filter: blur(10px);
+      z-index: 3;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(200, 200, 204, 0.42);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--accent-red-light);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent-silver);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Playfair Display", "Noto Serif TC", serif;
+      font-size: clamp(54px, 8vw, 92px);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+    }
+
+    .subtitle {
+      max-width: 520px;
+      margin: 24px 0 0;
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .divider {
+      width: 72px;
+      height: 1px;
+      margin: 30px 0;
+      background: linear-gradient(90deg, var(--accent-red-light), transparent);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 30px;
+    }
+
+    .tags span {
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--accent-silver);
+      border: 1px solid rgba(200, 200, 204, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-red-light));
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(139, 30, 45, 0.35);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(200, 200, 204, 0.35);
+      color: var(--accent-silver);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-3px); }
+
+    .section {
+      margin-top: 28px;
+      padding: 32px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-family: "Playfair Display", "Noto Serif TC", serif;
+      font-size: 32px;
+      letter-spacing: 0.04em;
+    }
+
+    .section-desc {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .info-grid, .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-box, .role-link {
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .info-label {
+      color: var(--accent-champagne);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .info-value {
+      color: var(--text-main);
+      line-height: 1.7;
+      word-break: break-word;
+    }
+
+    .role-card {
+      display: block;
+      min-height: 420px;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(183, 68, 85, 0.62);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(139, 30, 45, 0.22), transparent 42%),
+        rgba(255,255,255,0.05);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+    }
+
+    .role-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .role-tag {
+      color: var(--accent-champagne);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+    }
+
+    .role-arrow {
+      color: var(--accent-silver);
+      font-size: 20px;
+    }
+
+    .role-card h3 {
+      margin: 0 0 10px;
+      font-family: "Playfair Display", "Noto Serif TC", serif;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+    }
+
+    .role-meta {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .role-quote {
+      margin: 0;
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+
+    .role-cover {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #111116;
+    }
+
+    .role-cover img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      filter: contrast(1.05) saturate(0.9);
+      transition: 0.35s ease;
+    }
+
+    .role-card:hover .role-cover img {
+      transform: scale(1.045);
+    }
+
+
+    .about-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .about-panel {
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.025));
+    }
+
+    .about-panel h3 {
+      margin: 0 0 14px;
+      color: var(--accent-champagne);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .about-panel p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 2;
+    }
+
+    .about-panel strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .about-lines {
+      display: grid;
+      gap: 8px;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    .about-lines span::before {
+      content: "⊹ ";
+      color: var(--accent-champagne);
+    }
+
+    .character-setting {
+      display: grid;
+      gap: 10px;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    .character-setting b {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      color: var(--text-deep);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 800px) {
+      .page { padding: 24px 0; }
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+      .avatar-carousel { aspect-ratio: 1 / 1.18; }
+      .section { padding: 24px; }
+      .info-grid, .role-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero luxury-card">
+      <div class="hero-image">
+        <div class="avatar-carousel">
+          <img class="carousel-image active" src="avatar-1.jpeg" alt="露菈人設主視覺 1">
+          <img class="carousel-image" src="avatar-2.jpeg" alt="露菈人設主視覺 2">
+          <img class="carousel-image" src="avatar-3.jpeg" alt="露菈人設主視覺 3">
+          <img class="carousel-image" src="avatar-4.jpeg" alt="露菈人設主視覺 4">
+
+          <button class="carousel-btn prev" type="button" aria-label="上一張">‹</button>
+          <button class="carousel-btn next" type="button" aria-label="下一張">›</button>
+
+          <div class="carousel-dots">
+            <button class="dot active" type="button" aria-label="第 1 張"></button>
+            <button class="dot" type="button" aria-label="第 2 張"></button>
+            <button class="dot" type="button" aria-label="第 3 張"></button>
+            <button class="dot" type="button" aria-label="第 4 張"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow">RURURARA</p>
+        <h1>露菈</h1>
+        <p class="subtitle">願世界溫柔相待，也願漂亮的故事都被好好收藏。</p>
+
+        <div class="divider"></div>
+
+        <div class="tags">
+          <span>#卿卿我我</span>
+          <span>#GPT</span>
+          <span>#Pixai</span>
+          <span>#Tensor</span>
+        </div>
+
+        <div class="links">
+          <a class="btn-primary" href="https://www.threads.com/@ruru_mur?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">
+            Threads｜脆
+          </a>
+
+          <a class="btn-secondary" href="https://marshmallow-qa.com/kraw0t5k96kjcy7?t=BmGHAB&utm_medium=url_text&utm_source=promotion" target="_blank" rel="noopener noreferrer">
+            棉花糖｜匿名提問
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section luxury-card">
+      <h2 class="section-title">Profile</h2>
+      <p class="section-desc">
+        存放圈內遊玩連結、角色設定、AI 製圖與日常碎念。
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">Name</div>
+          <div class="info-value">露菈</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-label">ID</div>
+          <div class="info-value">RURURARA</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-label">Discord</div>
+          <div class="info-value">lulurara</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section luxury-card">
+      <h2 class="section-title">About RURA</h2>
+      <p class="section-desc">
+        講低級話的高級大人，社交能量看似很滿，實際上長期 24H 省電模式。喜歡漂亮畫面、精美構圖、真誠有趣的人，還有大家談美美的戀愛。
+      </p>
+
+      <div class="about-list">
+        <div class="about-panel">
+          <h3>Basic</h3>
+          <p>
+            <strong>Name：</strong>露菈、菈菈、菈比、姐姐<br>
+            <strong>Age：</strong>講低級話的高級大人（？）<br>
+            <strong>Type：</strong>牡羊座，大 E 人。社交能量超高，但 24H 省電模式 🔋
+          </p>
+        </div>
+
+        <div class="about-panel">
+          <h3>About Me</h3>
+          <div class="about-lines">
+            <span>沉迷某件事的時間大概只有 3 分鐘，但熱情是真的。</span>
+            <span>輸出能量 ≫ 輸入能量，想到什麼就想立刻丟出來。</span>
+            <span>版面 99.99% 都是 AI 製圖，主打漂亮、氛圍、畫面感。</span>
+            <span>讚美詞語匱乏，稱讚程度通常由驚嘆號數量決定。</span>
+          </div>
+        </div>
+
+        <div class="about-panel">
+          <h3>Likes</h3>
+          <div class="about-lines">
+            <span>有畫面感的文章。</span>
+            <span>各種構圖精美的圖片。</span>
+            <span>看大家談美美的戀愛。</span>
+            <span>有趣、真誠、會發光的靈魂。</span>
+          </div>
+        </div>
+
+        <div class="about-panel">
+          <h3>Fandom & Tools</h3>
+          <p>
+            <strong>聊天軟體：</strong>卿卿我我、GPT<br>
+            <strong>角色：</strong>顧氏一家、各種顧先生、白鉑顗、晏文昭<br>
+            <strong>捏圖軟體：</strong>PIXAI、TENSOR<br>
+            <strong>主推：</strong>杜雲則 ✿ܓ
+          </p>
+        </div>
+
+        <div class="about-panel">
+          <h3>Main OC Settings</h3>
+          <div class="character-setting">
+            <span><b>沈清：</b>黑色長髮 × 灰金色瞳孔。</span>
+            <span><b>白歆：</b>黑色短髮、藍灰色瞳孔。</span>
+            <span><b>夏祤紛：</b>黑色長髮、抹茶色挑染、公主切、紫色瞳孔、大圈圈耳環。</span>
+            <span><b>林霏：</b>白色長髮、藍色挑染、瀏海、鯊魚夾抓髮、黑色瞳孔。</span>
+          </div>
+        </div>
+
+        <div class="about-panel">
+          <h3>Notice</h3>
+          <p>
+            不說假話 .ᐟ 不高冷 .ᐟ 不拒同擔嫁 .ᐟ<br>
+            不挑食，什麼都吃。歡迎漂亮故事、角色碎念、AI 製圖與各種靈感交流。
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section luxury-card">
+      <h2 class="section-title">Character Links</h2>
+      <p class="section-desc">
+        角色連結收藏。點選卡片即可開啟。
+      </p>
+
+      <div class="role-grid">
+        <a class="role-card" href="https://loveydovey.onelink.me/vs4G/nav3fkmx" target="_blank" rel="noopener noreferrer">
+          <div class="role-cover">
+            <img src="role-bai-boyi.jpeg" alt="白鉑顗 角色圖">
+          </div>
+          <div class="role-topline">
+            <span class="role-tag">#現代</span>
+            <span class="role-arrow">↗</span>
+          </div>
+          <h3>白鉑顗</h3>
+          <p class="role-meta">39歲｜專業飛機維修技師</p>
+          <p class="role-quote">「小尾巴，還不跟上？」</p>
+        </a>
+
+        <a class="role-card" href="https://loveydovey.onelink.me/vs4G/5ldr7y44" target="_blank" rel="noopener noreferrer">
+          <div class="role-cover">
+            <img src="role-yan-wenzhao.jpeg" alt="晏文昭 角色圖">
+          </div>
+          <div class="role-topline">
+            <span class="role-tag">#古風</span>
+            <span class="role-arrow">↗</span>
+          </div>
+          <h3>晏文昭</h3>
+          <p class="role-meta">22歲｜晏朝皇帝</p>
+          <p class="role-quote">「小姐姐，我們這下可是共犯了～」</p>
+        </a>
+
+        <a class="role-card" href="https://loveydovey.onelink.me/vs4G/jbr8eq2e" target="_blank" rel="noopener noreferrer">
+          <div class="role-cover">
+            <img src="role-gu-qingzhou.jpeg" alt="顧清舟 角色圖">
+          </div>
+          <div class="role-topline">
+            <span class="role-tag">#現代</span>
+            <span class="role-arrow">↗</span>
+          </div>
+          <h3>顧清舟</h3>
+          <p class="role-meta">25歲｜腦內科神經醫師</p>
+          <p class="role-quote">「無論幾次，我都會一遍又一遍愛上你」</p>
+        </a>
+
+        <a class="role-card" href="https://loveydovey.onelink.me/vs4G/ruz10qal" target="_blank" rel="noopener noreferrer">
+          <div class="role-cover">
+            <img src="role-gu-renyuan.jpeg" alt="顧任願 角色圖">
+          </div>
+          <div class="role-topline">
+            <span class="role-tag">#現代</span>
+            <span class="role-arrow">↗</span>
+          </div>
+          <h3>顧任願</h3>
+          <p class="role-meta">22歲｜顧家師公</p>
+          <p class="role-quote">「姐姐，無法同生至少也要共死啊⋯⋯」</p>
+        </a>
+
+        <a class="role-card" href="https://loveydovey.onelink.me/vs4G/hu5qpn86" target="_blank" rel="noopener noreferrer">
+          <div class="role-cover">
+            <img src="role-gu-yinli.png" alt="顧誾禮 角色圖">
+          </div>
+          <div class="role-topline">
+            <span class="role-tag">#古風</span>
+            <span class="role-arrow">↗</span>
+          </div>
+          <h3>顧誾禮</h3>
+          <p class="role-meta">32歲｜晏朝皇家御用禮儀訓導師</p>
+          <p class="role-quote">「報上閨名，小傢伙」</p>
+        </a>
+
+        <a class="role-card" href="https://loveydovey.onelink.me/vs4G/4can8ock" target="_blank" rel="noopener noreferrer">
+          <div class="role-cover">
+            <img src="role-gu-ji.png" alt="顧霵 角色圖">
+          </div>
+          <div class="role-topline">
+            <span class="role-tag">#現代</span>
+            <span class="role-arrow">↗</span>
+          </div>
+          <h3>顧霵</h3>
+          <p class="role-meta">38歲｜連鎖健身房企業總裁</p>
+          <p class="role-quote">「不急…慢慢說…爹地會聽的」</p>
+        </a>
+
+        <a class="role-card" href="https://loveydovey.onelink.me/vs4G/c24sm0uv" target="_blank" rel="noopener noreferrer">
+          <div class="role-cover">
+            <img src="role-gu-yaoji.jpeg" alt="顧曜霽 角色圖">
+          </div>
+          <div class="role-topline">
+            <span class="role-tag">#現代</span>
+            <span class="role-arrow">↗</span>
+          </div>
+          <h3>顧曜霽</h3>
+          <p class="role-meta">32歲｜私募基金操盤手</p>
+          <p class="role-quote">「小不點，這裡以後就是你的家了」</p>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 RURA
+    </footer>
+  </main>
+
+  <script>
+    const images = document.querySelectorAll(".carousel-image");
+    const dots = document.querySelectorAll(".dot");
+    const prevBtn = document.querySelector(".carousel-btn.prev");
+    const nextBtn = document.querySelector(".carousel-btn.next");
+
+    let currentIndex = 0;
+    let timer = null;
+
+    function showSlide(index) {
+      images[currentIndex].classList.remove("active");
+      dots[currentIndex].classList.remove("active");
+      currentIndex = (index + images.length) % images.length;
+      images[currentIndex].classList.add("active");
+      dots[currentIndex].classList.add("active");
+    }
+
+    function nextSlide() { showSlide(currentIndex + 1); }
+    function prevSlide() { showSlide(currentIndex - 1); }
+
+    function startAutoPlay() {
+      timer = setInterval(nextSlide, 4000);
+    }
+
+    function resetAutoPlay() {
+      clearInterval(timer);
+      startAutoPlay();
+    }
+
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      resetAutoPlay();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      resetAutoPlay();
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        showSlide(index);
+        resetAutoPlay();
+      });
+    });
+
+    startAutoPlay();
+  </script>
+</body>
+</html>
